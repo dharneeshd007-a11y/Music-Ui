@@ -1,0 +1,326 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #f0f0f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.player-container {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(25, 25, 35, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.player-container:hover {
+    transform: translateY(-5px);
+}
+
+.player-header {
+    padding: 24px 24px 16px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.player-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #ff8a00, #e52e71);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+}
+
+.player-subtitle {
+    font-size: 0.9rem;
+    color: #aaa;
+    font-weight: 300;
+}
+
+.album-art-container {
+    padding: 28px 28px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.album-art {
+    width: 260px;
+    height: 260px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.album-art:hover img {
+    transform: scale(1.05);
+}
+
+.album-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    padding: 20px 15px 15px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.album-overlay i {
+    margin-right: 8px;
+}
+
+.album-art:hover .album-overlay {
+    opacity: 1;
+}
+
+.song-info {
+    padding: 10px 32px 20px;
+    text-align: center;
+}
+
+.song-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.artist-name {
+    font-size: 1.1rem;
+    color: #aaa;
+    font-weight: 400;
+}
+
+.progress-container {
+    padding: 0 32px 24px;
+}
+
+.progress-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.progress {
+    height: 100%;
+    width: 35%;
+    background: linear-gradient(90deg, #ff8a00, #e52e71);
+    border-radius: 3px;
+    position: relative;
+}
+
+.progress::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.time-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+.controls {
+    padding: 10px 32px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.control-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+}
+
+.control-btn:active {
+    transform: scale(0.98);
+}
+
+.play-btn {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #ff8a00, #e52e71);
+    font-size: 1.5rem;
+    box-shadow: 0 5px 15px rgba(229, 46, 113, 0.4);
+}
+
+.play-btn:hover {
+    background: linear-gradient(135deg, #ff9500, #ff2d75);
+    box-shadow: 0 5px 20px rgba(229, 46, 113, 0.6);
+}
+
+.volume-container {
+    padding: 10px 32px 32px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.volume-icon {
+    color: #aaa;
+    font-size: 1.2rem;
+}
+
+.volume-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.volume-level {
+    height: 100%;
+    width: 70%;
+    background: linear-gradient(90deg, #6a98f0, #8a63d2);
+    border-radius: 3px;
+}
+
+.footer-note {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    color: #666;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .player-container {
+        max-width: 95%;
+        border-radius: 20px;
+    }
+    
+    .player-header {
+        padding: 20px 20px 12px;
+    }
+    
+    .album-art-container {
+        padding: 20px 20px 15px;
+    }
+    
+    .album-art {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .song-info {
+        padding: 8px 24px 15px;
+    }
+    
+    .song-title {
+        font-size: 1.4rem;
+    }
+    
+    .artist-name {
+        font-size: 1rem;
+    }
+    
+    .progress-container,
+    .controls,
+    .volume-container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+    
+    .controls {
+        gap: 15px;
+    }
+    
+    .control-btn {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .play-btn {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+@media (max-width: 350px) {
+    .album-art {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .song-title {
+        font-size: 1.2rem;
+    }
+    
+    .controls {
+        gap: 10px;
+    }
+    
+    .control-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1rem;
+    }
+    
+    .play-btn {
+        width: 52px;
+        height: 52px;
+        font-size: 1.3rem;
+    }
+}
